@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,9 +9,17 @@
     <h1>Welcome to College FAQ Helper</h1>
     <p>Ask your college-related questions!</p>
 
-    <form>
-        <input type="text" placeholder="Enter your question">
+    <form method="POST">
+        <input type="text" name="question"
+               placeholder="Enter your question" required>
+
         <button type="submit">Ask</button>
     </form>
+
+    {% if answer %}
+        <h3>Answer:</h3>
+        <p>{{ answer }}</p>
+    {% endif %}
+
 </body>
 </html>

@@ -1,26 +1,36 @@
-print("Hello! I am the college helper. Type bye to stop.")
 
-while True:
-    question = input("You: ").lower()
+def get_answer(question):
+    question = question.lower()
 
     if question == "bye":
-        print("Bot: Goodbye!")
-        break
+        return "Goodbye!"
 
     elif "library" in question:
-        print("Bot: The library is open 8:30 am to 6:00 pm, Monday to Saturday.")
+        return "The library is open 8:30 am to 6:00 pm, Monday to Saturday."
 
     elif "bus" in question:
-        print("Bot: Apply for a bus pass at the transport office.")
+        return "Apply for a bus pass at the transport office."
 
-    
     elif "exam" in question:
-        print("Bot: Check your exam timetable on the college website.")
+        return "Check your exam timetable on the college website."
 
     elif "attendance" in question:
-        print("Bot: You need at least 75% attendance to write the exam.")
-    elif "hostel" in question:
-        print("Bot: Please contact the hostel office for fee details.")
-    else:
-        print("Bot: I do not know. Please contact the office.")
+        return "You need at least 75% attendance to write the exam."
     
+    elif "fees" in question:
+        return "Please contact the accounts office for fee details."
+    
+    elif "scholarship" in question:
+        return "Please contact the scholarship section for details."
+
+    elif "holiday" in question:
+        return "Check the college notice board for holiday announcements."
+
+    elif "principal" in question:
+        return "Please contact the college office to meet the principal."
+
+    elif "hostel" in question:
+        return "Please contact the hostel office for fee details."
+
+    else:
+        return "I do not know. Please contact the office."
