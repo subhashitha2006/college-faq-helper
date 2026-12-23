@@ -15,5 +15,11 @@ def home():
 
     return render_template("index.html", answer=answer)
 
+
+@app.route("/about")
+def about():
+    return "<h1>About College FAQ Helper</h1><p>Built by Subhashitha.</p>"
+
+
 if __name__ == "__main__":
     app.run(debug=True)
