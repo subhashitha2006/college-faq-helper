@@ -1,7 +1,14 @@
 # Simple Agent Demo
 
-GOAL = 6
-
+while True:
+    try:
+        GOAL = int(input("Enter your weekly study goal (hours): "))
+        if GOAL > 0:
+            break
+        else:
+            print("Please enter a positive number.")
+    except ValueError:
+        print("Invalid input! Please enter a number.")
 def free_hours(day):
     timetable = {
         "Mon": 1,
@@ -20,7 +27,7 @@ for day in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]:
         break
 
     free = free_hours(day)
-    use = min(free, remaining, 2)
+    use = min(free, remaining)
 
     if use:
         plan[day] = use
