@@ -9,16 +9,24 @@ while True:
             print("Please enter a positive number.")
     except ValueError:
         print("Invalid input! Please enter a number.")
-def free_hours(day):
-    timetable = {
-        "Mon": 1,
-        "Tue": 0,
-        "Wed": 2,
-        "Thu": 1,
-        "Fri": 0,
-        "Sat": 3
-    }
-    return timetable[day]
+timetable = {}
+
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+
+for day in days:
+    while True:
+        try:
+            hours = int(input(f"Enter free hours for {day}: "))
+
+            if hours >= 0:
+                break
+            else:
+                print("Please enter 0 or a positive number.")
+
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+    timetable[day] = hours
 plan = {}
 remaining = GOAL
 
@@ -26,7 +34,7 @@ for day in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]:
     if remaining == 0:
         break
 
-    free = free_hours(day)
+    free = timetable[day]
     use = min(free, remaining)
 
     if use:
