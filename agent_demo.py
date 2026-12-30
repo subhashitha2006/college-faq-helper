@@ -30,7 +30,7 @@ for day in days:
 plan = {}
 remaining = GOAL
 
-for day in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]:
+for day in sorted(days, key=lambda day: timetable[day], reverse=True):
     if remaining == 0:
         break
 
